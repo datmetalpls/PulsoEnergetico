@@ -391,10 +391,10 @@ Proyecto creado para la Hackatón Ecuador × Chile por:
 
 | Autor | En el pitch |
 |---|---|
-| **Verónica Guerrero** | Problema y persona usuaria |
-| **Samuel Morales** | Solución e impacto |
-| **Alexander Ruilova** | Cómo funciona y por qué confiar |
-| **César Guerrero** | Demo en vivo, próximos pasos y cierre |
+| **Verónica Guerrero** · [@Veritog15](https://github.com/Veritog15) | Problema y persona usuaria |
+| **Samuel Morales** · [@rcktsm25](https://github.com/rcktsm25) | Solución e impacto |
+| **Alexander Ruilova** · [@ruilovaalex](https://github.com/ruilovaalex) | Cómo funciona y por qué confiar |
+| **César Guerrero** · [@datmetalpls](https://github.com/datmetalpls) | Demo en vivo, próximos pasos y cierre |
 
 Ver también [`AUTHORS.md`](AUTHORS.md).
 
