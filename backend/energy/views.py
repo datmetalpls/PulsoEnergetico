@@ -104,7 +104,9 @@ def locked_session(request, session_id, write=False):
 
 
 def login_rate_key(request):
-    return f"login_fail:{request.META.get('REMOTE_ADDR', 'unknown')}"
+    # Detrás de Nginx, REMOTE_ADDR es el proxy: se usa X-Real-IP, que Nginx sobrescribe siempre.
+    ip = request.META.get('HTTP_X_REAL_IP') if settings.BEHIND_HTTPS_PROXY else None
+    return f"login_fail:{ip or request.META.get('REMOTE_ADDR', 'unknown')}"
 
 
 def login_recent_failures(key, now, window):

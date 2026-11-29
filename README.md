@@ -9,7 +9,8 @@
 
 <p align="center">
   <b>La energía de tu sede, a la vista.</b><br>
-  Prototipo para la Hackatón Ecuador × Chile · ODS 7 «Energía asequible y no contaminante»
+  Prototipo para la Hackatón Ecuador × Chile · ODS 7 «Energía asequible y no contaminante»<br>
+  🥈 <b>2.º lugar</b> en la Hackatón Ecuador × Chile (28-11-2026)
 </p>
 
 <p align="center">
@@ -20,6 +21,7 @@
   <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-1F7A4A?style=flat-square&labelColor=06323B">
   <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-1F7A4A?style=flat-square&labelColor=06323B">
   <img alt="Pruebas" src="https://img.shields.io/badge/aceptaci%C3%B3n-19%2F19-FFC04C?style=flat-square&labelColor=06323B">
+  <img alt="2.º lugar" src="https://img.shields.io/badge/hackat%C3%B3n-2.%C2%BA%20lugar-C0C0C0?style=flat-square&labelColor=06323B">
 </p>
 
 ---
@@ -310,6 +312,34 @@ ssh -i .\labsuser.pem ubuntu@$IP "chmod 600 ~/PulsoEnergetico/.env && sed -i 's/
 
   Los mensajes llevan el pie «Origen: EC2».
 
+### Opcional · HTTPS con Nginx y sslip.io
+
+Así se presentó la demo: `https://<ip-con-guiones>.sslip.io`. [sslip.io](https://sslip.io) es un DNS público que devuelve la IP escrita en el propio nombre (`13-220-104-201.sslip.io → 13.220.104.201`). Let's Encrypt no emite certificados para IPs ni para los nombres `*.amazonaws.com`, pero sí para estos nombres. Todo queda dentro de la capa gratuita.
+
+1. En el grupo de seguridad abre **80** y **443**, y cierra el **8080** al exterior.
+2. En la instancia:
+
+   ```bash
+   sudo apt-get install -y nginx certbot python3-certbot-nginx
+   H=<ip-con-guiones>.sslip.io
+   # /etc/nginx/sites-available/pulso → proxy_pass http://127.0.0.1:8080 con los encabezados
+   # Host, X-Real-IP y X-Forwarded-Proto; activar el sitio y quitar «default»
+   sudo certbot --nginx -d $H --non-interactive --agree-tos --register-unsafely-without-email --redirect
+   ```
+
+3. En el `.env` de la instancia (Django detrás de un proxy HTTPS):
+
+   ```dotenv
+   WEB_BIND=127.0.0.1
+   BEHIND_HTTPS_PROXY=true            # cookies Secure, esquema https y límite de login por X-Real-IP
+   CSRF_TRUSTED_ORIGINS=https://<ip-con-guiones>.sslip.io
+   ALLOWED_HOSTS=<ip-con-guiones>.sslip.io,<ip-publica>,localhost,127.0.0.1,web
+   ```
+
+   y luego `docker compose up -d`. En local no se define nada de esto y todo sigue en HTTP.
+
+Si cambia la IP, cambia el nombre: actualiza `server_name`, vuelve a ejecutar `certbot` y ajusta `ALLOWED_HOSTS` y `CSRF_TRUSTED_ORIGINS`.
+
 ### Si cambió la IP (después de End Lab, de las 4 h o de un reinicio)
 
 ```bash
@@ -357,12 +387,14 @@ Respaldo opcional de la base de datos: [`scripts/shutdown-ec2.md`](scripts/shutd
 
 ## 🧭 Estado
 
+- **Resultado:** 🥈 2.º lugar en la Hackatón Ecuador × Chile (28-11-2026).
 - **Hecho y verificado:**
   - Demo local con pruebas de Django en verde y aceptación 19/19.
+  - Despliegue en AWS EC2 (Learner Lab, t3.micro, capa gratuita) con HTTPS: aceptación 19/19 sobre HTTPS y alertas a Discord con origen EC2.
   - Cuatro auditorías sin hallazgos críticos.
   - Integración con Discord.
   - Identidad «Sello Cartel Latino».
-- **Por probar:** despliegue en AWS EC2, arranque con el Wi-Fi apagado, video de respaldo y ensayo de 90 s.
+- **Video de respaldo:** `docs/video/`.
 - **Siguiente etapa:** reporte de voz, importación de Wokwi y hardware físico (Raspberry Pi Pico y Zero W).
 
 <p align="center">

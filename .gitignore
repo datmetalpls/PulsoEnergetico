@@ -6,3 +6,7 @@ backend/staticfiles/
 frontend/node_modules/
 frontend/dist/
 .DS_Store
+
+# Reglas locales de Agent Toolkit for AWS (no se suben)
+CLAUDE.md
+.playwright-mcp/

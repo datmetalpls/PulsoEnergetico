@@ -36,6 +36,13 @@ CSRF_FAILURE_VIEW = 'energy.views.csrf_failure'
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_SAMESITE = 'Lax'
+# HTTPS detrás de Nginx (EC2). En local queda en false y todo sigue en HTTP.
+BEHIND_HTTPS_PROXY = os.getenv('BEHIND_HTTPS_PROXY', 'false').lower() == 'true'
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()]
+if BEHIND_HTTPS_PROXY:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 DATA_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
 CACHES = {'default': {
     'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',

@@ -343,6 +343,14 @@ class DemoTests(TestCase):
         for zone in self.state('cuenca-sede')['zones']:
             self.assertIsNone(zone['setpoint_current_a'])
 
+    def test_rate_limit_key_behind_proxy(self):
+        from django.test import RequestFactory, override_settings
+        from .views import login_rate_key
+        req = RequestFactory().post('/api/auth/login', REMOTE_ADDR='172.17.0.1', HTTP_X_REAL_IP='201.0.0.9')
+        self.assertEqual(login_rate_key(req), 'login_fail:172.17.0.1')  # sin proxy se ignora el encabezado
+        with override_settings(BEHIND_HTTPS_PROXY=True):
+            self.assertEqual(login_rate_key(req), 'login_fail:201.0.0.9')
+
     def test_login_rate_limiting(self):
         cache.clear()
         self.addCleanup(cache.clear)
