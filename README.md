@@ -385,6 +385,19 @@ Respaldo opcional de la base de datos: [`scripts/shutdown-ec2.md`](scripts/shutd
 | `scripts/` | Prueba de aceptación, despliegue en EC2 y apagado |
 | `audits/` | Auditorías de seguridad, legibilidad, QA y arquitectura |
 
+## 👥 Equipo
+
+Proyecto creado para la Hackatón Ecuador × Chile por:
+
+| Autor | En el pitch |
+|---|---|
+| **Verónica Guerrero** | Problema y persona usuaria |
+| **Samuel Morales** | Solución e impacto |
+| **Alexander Ruilova** | Cómo funciona y por qué confiar |
+| **César Guerrero** | Demo en vivo, próximos pasos y cierre |
+
+Ver también [`AUTHORS.md`](AUTHORS.md).
+
 ## 🧭 Estado
 
 - **Resultado:** 🥈 2.º lugar en la Hackatón Ecuador × Chile (28-11-2026).
